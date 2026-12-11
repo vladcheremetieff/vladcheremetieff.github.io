@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compte-rendu — Application Esport (C# / WPF) | Vlad Cheremetieff</title>
+<meta name="description" content="Compte-rendu du projet de développement C#/WPF : suivi des performances d'un joueur esport (tableaux, ListBox, statistiques, persistance CSV, structures).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='22' font-family='Segoe UI' font-size='16' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3EVC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">Vlad C. <span>.dev</span></div>
+  <ul>
+    <li><a href="index.html">← Retour à l'accueil</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <a class="back" href="index.html">← Retour à l'accueil</a>
+  <h1>🎮 Suivi des performances d'un joueur Esport</h1>
+  <p class="subtitle">Projet de développement C# / WPF — BTS SIO 1<sup>ère</sup> année (tronc commun) · <span class="inline-code">.NET 8</span> · <span class="inline-code">Visual Studio</span></p>
+
+  <h3>🎯 Contexte &amp; problématique</h3>
+  <p>Le staff d'une structure esport professionnelle a besoin d'une application Windows permettant
+     d'analyser les classements obtenus par un joueur lors de ses <b>10 derniers tournois officiels</b> :
+     consulter un résultat précis, calculer des statistiques, mettre à jour l'historique au fil des
+     compétitions et sauvegarder les données sur disque.</p>
+  <p>Comment concevoir une application qui conserve un historique glissant de taille fixe en mémoire,
+     l'affiche dans une interface graphique et le rend persistant entre deux exécutions ?</p>
+
+  <h3>🧱 Choix techniques</h3>
+  <ul>
+    <li><b>C# / WPF (.NET 8)</b> : interface graphique Windows (Grid, StackPanel, Border, ListBox, TextBox, Button)</li>
+    <li><b>Tableau <code class="inline-code">int[]</code> en attribut de classe</b> : mémoire d'état partagée entre tous les événements</li>
+    <li><b>Persistance CSV</b> : format simple, lisible, sans dépendance externe</li>
+    <li><b>Struct <code class="inline-code">Tournoi</code></b> en fin de projet : un tournoi = nom + jeu + classement</li>
+  </ul>
+
+  <h3>🔧 Réalisation — les moments clés</h3>
+
+  <p><b>1. Mémoire d'état et affichage.</b> Le tableau des 10 classements est déclaré au niveau de la classe
+     <code class="inline-code">MainWindow</code> pour survivre entre les clics. Une méthode dédiée
+     <code class="inline-code">AfficherHistorique()</code> vide puis remplit la ListBox — réutilisée partout
+     dès que le tableau change (factorisation).</p>
+<pre>int[] resultats = { 4, 2, 8, 1, 3, 5, 2, 12, 6, 3 };
+
+private void AfficherHistorique()
+{
+    lstHistorique.Items.Clear();
+    for (int i = 0; i &lt; resultats.Length; i++)
+        lstHistorique.Items.Add($"Tournoi n°{i + 1} : {resultats[i]}e place");
+}</pre>
+
+  <p><b>2. Consultation sécurisée.</b> La saisie utilisateur est un texte : conversion avec
+     <code class="inline-code">int.TryParse()</code> (pas de plantage sur une saisie invalide) et
+     contrôle de la plage 1–10. Point clé : l'utilisateur compte de 1 à 10, le tableau de 0 à 9 →
+     lecture en <code class="inline-code">resultats[num - 1]</code>.</p>
+
+  <p><b>3. Statistiques.</b> Trois algorithmes sur le même tableau : compteur conditionnel pour les
+     podiums (<code class="inline-code">place &lt;= 3</code>), accumulateur avec division réelle
+     <code class="inline-code">(double)somme / resultats.Length</code> pour la moyenne (sinon division
+     entière !), et boucle <code class="inline-code">while</code> avec booléen pour détecter une victoire
+     dès la première 1<sup>ère</sup> place trouvée.</p>
+
+  <p><b>4. Historique glissant (FIFO).</b> Quand un nouveau tournoi arrive, la case la plus ancienne est
+     oubliée et tout glisse d'un cran vers la gauche. La boucle parcourt le tableau <b>de 0 vers 8</b> :
+     dans l'autre sens, chaque valeur serait écrasée avant d'avoir été copiée.</p>
+<pre>for (int i = 0; i &lt; resultats.Length - 1; i++)
+    resultats[i] = resultats[i + 1];
+resultats[resultats.Length - 1] = nouveauScore;</pre>
+
+  <p><b>5. Modification ciblée.</b> L'indice de sélection de la ListBox
+     (<code class="inline-code">SelectedIndex</code>, de 0 à 9) correspond directement à l'indice du
+     tableau : contrôle de sélection (<code class="inline-code">!= -1</code>) puis mise à jour de la case.</p>
+
+  <p><b>6. Persistance CSV.</b> Sauvegarde avec <code class="inline-code">string.Join(";", resultats)</code>
+     et <code class="inline-code">File.WriteAllText()</code> ; chargement avec
+     <code class="inline-code">File.ReadAllText()</code> + <code class="inline-code">Split(';')</code>
+     puis rebouclage sur le tableau.</p>
+
+  <p><b>7. Évolution vers les structures.</b> Un entier seul ne suffit plus : chaque tournoi est décrit
+     par son nom, son jeu et son classement.</p>
+<pre>public struct Tournoi
+{
+    public string Nom;
+    public string Jeu;
+    public int Classement;
+}</pre>
+  <p>Tout le code existant a été adapté : <code class="inline-code">resultats[i]</code> devient
+     <code class="inline-code">historique[i].Classement</code>, sans changer la logique des algorithmes.</p>
+
+  <h3>✅ Résultats &amp; validations</h3>
+  <ul>
+    <li>Podiums : <b>5</b> · Place moyenne : <b>4,6</b> · Déjà vainqueur : <b>Oui</b> (contrôles manuels conformes)</li>
+    <li>Ajout FIFO : l'ancien tournoi n°1 disparaît, le nouveau score arrive en n°10</li>
+    <li>Fermeture / réouverture de l'application : l'historique rechargé depuis <code class="inline-code">historique.csv</code> est intact</li>
+  </ul>
+
+  <h3>📚 Ce que ce projet m'a apporté</h3>
+  <ul>
+    <li>La différence entre <b>indice machine</b> (0 à 9) et <b>numérotation utilisateur</b> (1 à 10) — source du plus de bugs en C#</li>
+    <li>La <b>division entière</b> et la nécessité du cast <code class="inline-code">(double)</code></li>
+    <li>L'importance de <b>factoriser</b> : une seule méthode d'affichage réutilisée après chaque modification</li>
+    <li>La <b>persistance des données</b> : un programme qui « oublie » tout à la fermeture n'est pas utilisable en entreprise</li>
+  </ul>
+
+  <h3>🔮 Perspectives</h3>
+  <ul>
+    <li>Persistance en <b>JSON</b> (System.Text.Json) ou base <b>SQLite</b></li>
+    <li>Suivi <b>multi-joueurs</b> et filtrage des statistiques par jeu (CS2, Valorant, Rocket League...)</li>
+    <li>Graphique d'évolution de la forme du joueur</li>
+  </ul>
+</div>
+
+<footer>© 2026 Vlad Cheremetieff — <a href="index.html" style="color:var(--accent)">Retour à l'accueil</a></footer>
+
+</body>
+</html>

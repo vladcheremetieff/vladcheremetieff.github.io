@@ -1,0 +1,27 @@
+PORTFOLIO — Mode d'emploi
+=========================
+
+1) OUVRIR LE SITE
+   Double-clique sur index.html → il s'ouvre dans ton navigateur.
+
+2) PERSONNALISER
+   Ouvre index.html avec le Bloc-notes ou VS Code, et remplace tout ce qui est
+   entre [crochets] :
+   - Ton prénom / nom (dans le menu, le titre, le hero, le footer)
+   - Le paragraphe "À propos"
+   - Ta formation (nom du lycée, du BTS, bac obtenu)
+   - Ton email et ton pseudo GitHub
+   Les pourcentages des barres de compétences : change la valeur "width:55%"
+   dans la ligne <div class="bar"><i style="width:55%">.
+
+3) AJOUTER UN PROJET
+   Copie un bloc <div class="card"> ... </div> complet dans la section Projets
+   et modifie le titre, la description et les tags.
+
+4) LE METTRE EN LIGNE (gratuit, plus tard)
+   Crée un compte sur GitHub, un dépôt nommé "portfolio", dépose index.html
+   dedans, puis active GitHub Pages (Settings > Pages). Ton site sera visible
+   à l'adresse https://ton-pseudo.github.io/portfolio/ — super pour un CV.
+
+Conseil BTS SIO : mets à jour la section Projets après chaque TP ou projet
+d'évaluation (le TP5 Esport WPF y est déjà !).

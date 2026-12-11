@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cv.html
+
+Sitemap: https://vladcheremetieff.github.io/sitemap.xml
