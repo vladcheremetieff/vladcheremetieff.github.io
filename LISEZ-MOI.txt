@@ -1,27 +1,35 @@
-PORTFOLIO — Mode d'emploi
-=========================
+PORTFOLIO de Vlad Cheremetieff — Mode d'emploi
+==============================================
 
-1) OUVRIR LE SITE
-   Double-clique sur index.html → il s'ouvre dans ton navigateur.
+SITE EN LIGNE : https://vladcheremetieff.github.io/
+DÉPÔT GITHUB  : https://github.com/vladcheremetieff/vladcheremetieff.github.io
 
-2) PERSONNALISER
-   Ouvre index.html avec le Bloc-notes ou VS Code, et remplace tout ce qui est
-   entre [crochets] :
-   - Ton prénom / nom (dans le menu, le titre, le hero, le footer)
-   - Le paragraphe "À propos"
-   - Ta formation (nom du lycée, du BTS, bac obtenu)
-   - Ton email et ton pseudo GitHub
-   Les pourcentages des barres de compétences : change la valeur "width:55%"
-   dans la ligne <div class="bar"><i style="width:55%">.
+STRUCTURE DU SITE
+-----------------
+index.html          Page d'accueil (hero, à propos, compétences, blocs SIO, projets, formation, contact)
+projet-esport.html  Compte-rendu détaillé du projet C#/WPF de suivi esport
+cv.html             CV imprimable (Ctrl+P → "Enregistrer en PDF")
+404.html            Page d'erreur personnalisée
+style.css           Feuille de style commune à toutes les pages
+robots.txt          Règles pour les moteurs de recherche
+sitemap.xml         Liste des pages à indexer
 
-3) AJOUTER UN PROJET
-   Copie un bloc <div class="card"> ... </div> complet dans la section Projets
-   et modifie le titre, la description et les tags.
+MODIFIER LE SITE
+----------------
+1) Modifie les fichiers dans ce dossier (Bloc-notes ou VS Code).
+2) Teste en double-cliquant sur index.html.
+3) Publie : demande à l'assistant, OU à la main dans ce dossier :
+     git add -A
+     git commit -m "ma modification"
+     git push
+   Le site se met à jour en ligne en ~1 minute.
 
-4) LE METTRE EN LIGNE (gratuit, plus tard)
-   Crée un compte sur GitHub, un dépôt nommé "portfolio", dépose index.html
-   dedans, puis active GitHub Pages (Settings > Pages). Ton site sera visible
-   à l'adresse https://ton-pseudo.github.io/portfolio/ — super pour un CV.
+AJOUTER UN PROJET
+-----------------
+Copie le bloc <div class="card"> ... </div> de la section Projets de index.html,
+puis crée une page de compte-rendu sur le modèle de projet-esport.html.
 
-Conseil BTS SIO : mets à jour la section Projets après chaque TP ou projet
-d'évaluation (le TP5 Esport WPF y est déjà !).
+CONSEIL BTS SIO
+---------------
+Mets à jour la section Projets après chaque TP ou projet d'évaluation :
+c'est ce qui rend le portfolio utile pour le jury et pour les recruteurs.
