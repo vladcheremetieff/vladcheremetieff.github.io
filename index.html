@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Vlad Cheremetieff | Étudiant BTS SIO option SISR</title>
+<meta name="description" content="Portfolio de Vlad Cheremetieff, étudiant en BTS SIO option SISR au Lycée Pasteur Mont-Roland (Dole) — systèmes, réseaux et projets de développement.">
+<!-- ============================================================
+     PORTFOLIO de Vlad Cheremetieff — version personnalisée
+     Plus aucun crochet à remplir : le site est complet.
+     ============================================================ -->
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --accent:#38bdf8; --accent2:#818cf8;
+    --text:#e2e8f0; --muted:#94a3b8; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+  /* ---------- Navigation ---------- */
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.9);backdrop-filter:blur(8px);
+      display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;border-bottom:1px solid #334155}
+  nav .logo{font-weight:700;font-size:1.1rem}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover{color:var(--accent)}
+
+  /* ---------- Sections ---------- */
+  section{max-width:1000px;margin:0 auto;padding:70px 6vw}
+  h2{font-size:1.6rem;margin-bottom:24px}
+  h2::after{content:"";display:block;width:52px;height:3px;margin-top:8px;
+            background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px}
+
+  /* ---------- Bandeau recherche de stage ---------- */
+  .banner{background:linear-gradient(90deg,rgba(56,189,248,.18),rgba(129,140,248,.18));
+          border-bottom:1px solid var(--accent);text-align:center;padding:10px 6vw;font-size:.92rem}
+  .banner b{color:var(--accent)}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;
+        max-width:1000px;margin:0 auto;padding:0 6vw}
+  .hero .badge{display:inline-block;background:#1e293b;border:1px solid var(--accent);color:var(--accent);
+               padding:6px 14px;border-radius:999px;font-size:.85rem;margin-bottom:18px;width:max-content}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15}
+  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));
+                -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .hero .sub .chip{background:#1e293b;border:1px solid #334155;color:var(--muted);
+                   padding:6px 14px;border-radius:999px;font-size:.85rem}
+  .hero p{color:var(--muted);max-width:580px;margin-top:16px;font-size:1.05rem}
+  .hero .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;transition:transform .15s,opacity .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0f172a}
+  .btn.ghost{border:1px solid #475569;color:var(--text)}
+
+  /* ---------- Cartes ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid #334155;border-radius:var(--radius);padding:22px;
+        transition:transform .15s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card h3{margin-bottom:8px;font-size:1.05rem}
+  .card p{color:var(--muted);font-size:.92rem}
+  .card .tag{display:inline-block;background:#0f172a;border:1px solid #334155;color:var(--accent);
+             font-size:.75rem;padding:3px 10px;border-radius:999px;margin:10px 6px 0 0}
+
+  /* ---------- Compétences ---------- */
+  .skill{margin-bottom:18px}
+  .skill .row{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+  .bar{height:8px;background:#334155;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;
+         background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  /* ---------- Zone de mobilité ---------- */
+  .mobility{background:var(--card);border:1px solid #334155;border-radius:var(--radius);
+            padding:22px;margin-top:26px}
+  .mobility h3{font-size:1rem;margin-bottom:10px}
+  .mobility .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .mobility .chips span{background:#0f172a;border:1px solid var(--accent);color:var(--accent);
+                        padding:6px 14px;border-radius:999px;font-size:.85rem}
+
+  /* ---------- Timeline formation ---------- */
+  .timeline{border-left:2px solid #334155;padding-left:22px}
+  .timeline .item{position:relative;margin-bottom:26px}
+  .timeline .item::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;
+                          border-radius:50%;background:var(--accent)}
+  .timeline .date{color:var(--accent);font-size:.85rem;font-weight:600}
+
+  /* ---------- Contact / footer ---------- */
+  .contact-box{background:var(--card);border:1px solid #334155;border-radius:var(--radius);
+               padding:30px;text-align:center}
+  .contact-box a{color:var(--accent);text-decoration:none}
+  footer{text-align:center;color:#64748b;font-size:.85rem;padding:30px;border-top:1px solid #334155}
+
+  @media(max-width:640px){nav ul{gap:14px;font-size:.85rem}}
+</style>
+<noscript><style>section{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Vlad C. <span>.dev</span></div>
+  <ul>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============ BANDEAU RECHERCHE DE STAGE ============ -->
+<div class="banner">🔍 <b>Stage du 18 mai au 25 juin 2027</b> — environnements systèmes &amp; réseaux · secteur Besançon / Valdahon / Dole</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <span class="badge">🎓 BTS SIO — option SISR (Infrastructures Systèmes &amp; Réseaux)</span>
+  <h1><span>Vlad Cheremetieff</span></h1>
+  <p style="color:var(--text);font-size:1.15rem;font-weight:600;margin-top:4px">Administrateur systèmes et réseaux — en formation</p>
+  <div class="sub">
+    <span class="chip">📍 Étalans (25)</span>
+    <span class="chip">🎂 19 ans</span>
+    <span class="chip">🏫 Lycée Pasteur Mont-Roland — Dole</span>
+    <span class="chip">🚗 Mobile : Besançon · Valdahon · Dole</span>
+  </div>
+  <p>Je me forme à l'administration des systèmes et réseaux : Windows, Linux, réseaux, sécurité.
+     Le tronc commun du BTS m'apporte aussi les bases du développement, que j'utilise dans mes projets.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projets">Voir mes projets</a>
+    <a class="btn ghost" href="#contact">Me contacter</a>
+  </div>
+</header>
+
+<!-- ============ À PROPOS ============ -->
+<section id="apropos">
+  <h2>À propos</h2>
+  <p style="color:var(--muted);max-width:700px">
+    J'ai 19 ans et j'habite à Étalans, dans le Doubs, près de Valdahon. Après un bac technologique
+    STI2D, j'ai choisi le BTS SIO option SISR au lycée Pasteur Mont-Roland de Dole : ce qui me plaît,
+    c'est comprendre comment fonctionnent les machines, les réseaux et les services qui font tourner
+    une entreprise. J'apprends aussi le développement (C#, web) à travers les projets du tronc commun,
+    et j'aime voir une notion théorique prendre forme concrètement à l'écran.
+    En dehors de l'informatique, le sport occupe une grande place dans ma vie :
+    l'esprit d'équipe, la régularité et le goût de l'effort sont des réflexes que je retrouve
+    naturellement dans le travail technique en équipe.
+  </p>
+  <div class="mobility">
+    <h3>🚗 Zone de mobilité (stage / alternance)</h3>
+    <div class="chips">
+      <span>Besançon</span><span>Valdahon</span><span>Dole (selon conditions)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section id="competences">
+  <h2>Compétences</h2>
+  <div class="skill"><div class="row"><span>Windows (poste de travail &amp; serveur)</span><span>BTS SIO — P2/P3</span></div>
+    <div class="bar"><i style="width:55%"></i></div></div>
+  <div class="skill"><div class="row"><span>Réseaux (adressage IP, commutation, routage)</span><span>en cours d'acquisition</span></div>
+    <div class="bar"><i style="width:45%"></i></div></div>
+  <div class="skill"><div class="row"><span>Linux (ligne de commande, services)</span><span>débutant → intermédiaire</span></div>
+    <div class="bar"><i style="width:40%"></i></div></div>
+  <div class="skill"><div class="row"><span>C# / WPF (tronc commun — développement)</span><span>en progression</span></div>
+    <div class="bar"><i style="width:50%"></i></div></div>
+  <div class="skill"><div class="row"><span>HTML / CSS</span><span>intermédiaire</span></div>
+    <div class="bar"><i style="width:65%"></i></div></div>
+  <div class="skill"><div class="row"><span>Analyse &amp; méthode de projet</span><span>BTS SIO</span></div>
+    <div class="bar"><i style="width:50%"></i></div></div>
+</section>
+
+<!-- ============ PROJETS ============ -->
+<section id="projets">
+  <h2>Projets</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🎮 Suivi de performances Esport (C# / WPF)</h3>
+      <p>Application Windows (projet de développement du tronc commun) : historique glissant des
+         10 derniers tournois d'un joueur, statistiques (podiums, moyenne, victoires), consultation
+         et correction des résultats, persistance CSV et évolution vers des structures de données.</p>
+      <span class="tag">C#</span><span class="tag">WPF</span><span class="tag">CSV</span><span class="tag">BTS SIO</span>
+    </div>
+    <div class="card">
+      <h3>🌐 Ce portfolio</h3>
+      <p>Site vitrine personnel codé à la main en HTML/CSS : mise en page responsive,
+         navigation ancrée, design sombre et animations au défilement.</p>
+      <span class="tag">HTML</span><span class="tag">CSS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMATION ============ -->
+<section id="formation">
+  <h2>Formation</h2>
+  <div class="timeline">
+    <div class="item">
+      <div class="date">2026 — aujourd'hui</div>
+      <h3>BTS SIO — option SISR</h3>
+      <p style="color:var(--muted)">Lycée Pasteur Mont-Roland, Dole (39) : administration des systèmes
+         et réseaux, sécurité, bases de données, gestion de projet.</p>
+    </div>
+    <div class="item">
+      <h3>Baccalauréat technologique STI2D — spécialité SIN</h3>
+      <p style="color:var(--muted)">Systèmes d'Information et Numérique : réseaux, bases de données,
+         programmation — une suite logique vers le BTS SIO option SISR.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-box">
+    <p>Une question, ou une proposition de stage (18 mai — 25 juin 2027) sur Besançon / Valdahon / Dole ?</p>
+    <p style="margin-top:10px">
+      📧 <a href="mailto:vcheremetieff@groupemontroland.fr">vcheremetieff@groupemontroland.fr</a>
+    </p>
+  </div>
+</section>
+
+<footer>© 2026 Vlad Cheremetieff — Portfolio réalisé en HTML/CSS</footer>
+
+<script>
+  // Les sections apparaissent en fondu au défilement
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = "none"; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll("section").forEach(s => {
+    s.style.opacity = 0; s.style.transform = "translateY(20px)";
+    s.style.transition = "opacity .6s, transform .6s";
+    observer.observe(s);
+  });
+</script>
+</body>
+</html>
